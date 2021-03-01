@@ -8,7 +8,7 @@ import io.gitee.nn.system.KeyValuePair;
 import java.util.List;
 
 public class MemoryConfigurationSource implements IConfigurationSource {
-    private List<KeyValuePair<String,String>> initialData;
+    private List<KeyValuePair<String, String>> initialData;
 
     public List<KeyValuePair<String, String>> getInitialData() {
         return initialData;

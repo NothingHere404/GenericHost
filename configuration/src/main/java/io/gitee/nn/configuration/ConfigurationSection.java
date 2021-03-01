@@ -13,15 +13,12 @@ public class ConfigurationSection implements IConfigurationSection {
     private final String path;
     private String key;
 
-    public ConfigurationSection(IConfigurationRoot root, String path)
-    {
-        if (root == null)
-        {
+    public ConfigurationSection(IConfigurationRoot root, String path) {
+        if (root == null) {
             throw new ArgumentNullException("root");
         }
 
-        if (path == null)
-        {
+        if (path == null) {
             throw new ArgumentNullException("path");
         }
 
@@ -36,7 +33,7 @@ public class ConfigurationSection implements IConfigurationSection {
 
     @Override
     public String getKey() {
-        if (key!=null){
+        if (key != null) {
             key = ConfigurationPath.GetSectionKey(path);
         }
         return key;
@@ -49,17 +46,17 @@ public class ConfigurationSection implements IConfigurationSection {
 
     @Override
     public void setValue(String value) {
-        root.set(path,value);
+        root.set(path, value);
     }
 
     @Override
     public String get(String key) {
-        return root.get(ConfigurationPath.Combine(path,key));
+        return root.get(ConfigurationPath.Combine(path, key));
     }
 
     @Override
     public void set(String key, String value) {
-        root.set(ConfigurationPath.Combine(path,key),value);
+        root.set(ConfigurationPath.Combine(path, key), value);
     }
 
     @Override

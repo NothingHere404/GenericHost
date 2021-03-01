@@ -49,7 +49,7 @@ class ServiceProviderEngineScope implements IServiceScope, IServiceProvider {
             ThrowHelper.ThrowObjectDisposedException();
         }
 
-        return Engine.GetService(serviceType,itemType, this);
+        return Engine.GetService(serviceType, itemType, this);
     }
 
     @Override

@@ -37,7 +37,7 @@ public class ConfigurationRootExtensions {
                         .append(":\n");
             }
 
-            RecurseChildren(root,stringBuilder, child.GetChildren(), indent + "  ");
+            RecurseChildren(root, stringBuilder, child.GetChildren(), indent + "  ");
         }
     }
 

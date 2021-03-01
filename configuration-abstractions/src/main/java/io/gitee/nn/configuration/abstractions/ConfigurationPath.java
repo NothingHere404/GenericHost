@@ -15,19 +15,15 @@ public class ConfigurationPath {
         return String.join(KeyDelimiter, pathSegments);
     }
 
-    public static String Combine(List<String> pathSegments)
-    {
-        if (pathSegments == null)
-        {
+    public static String Combine(List<String> pathSegments) {
+        if (pathSegments == null) {
             throw new ArgumentNullException("pathSegments");
         }
         return String.join(KeyDelimiter, pathSegments);
     }
 
-    public static String GetSectionKey(String path)
-    {
-        if (path==null||path.isEmpty())
-        {
+    public static String GetSectionKey(String path) {
+        if (path == null || path.isEmpty()) {
             return path;
         }
 
@@ -35,10 +31,8 @@ public class ConfigurationPath {
         return lastDelimiterIndex == -1 ? path : path.substring(lastDelimiterIndex + 1);
     }
 
-    public static String GetParentPath(String path)
-    {
-        if (path==null||path.isEmpty())
-        {
+    public static String GetParentPath(String path) {
+        if (path == null || path.isEmpty()) {
             return null;
         }
 

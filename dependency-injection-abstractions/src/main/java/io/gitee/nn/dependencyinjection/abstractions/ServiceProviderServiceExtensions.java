@@ -31,7 +31,7 @@ public class ServiceProviderServiceExtensions {
         return service;
     }
 
-    public static <T> List<T> GetRequiredService(IServiceProvider provider, Class<? extends List> serviceType,Class<T> itemType) {
+    public static <T> List<T> GetRequiredService(IServiceProvider provider, Class<? extends List> serviceType, Class<T> itemType) {
         if (provider == null) {
             throw new ArgumentNullException("provider");
         }
@@ -42,10 +42,10 @@ public class ServiceProviderServiceExtensions {
 
         if (provider instanceof ISupportRequiredService) {
             ISupportRequiredService requiredServiceSupportingProvider = (ISupportRequiredService) provider;
-            return requiredServiceSupportingProvider.GetRequiredService(serviceType,itemType);
+            return requiredServiceSupportingProvider.GetRequiredService(serviceType, itemType);
         }
 
-        List<T> service = provider.GetService(serviceType,itemType);
+        List<T> service = provider.GetService(serviceType, itemType);
         if (service == null) {
             throw new RuntimeException(String.format("NoServiceRegistered:{%s}", serviceType));
         }
@@ -53,12 +53,12 @@ public class ServiceProviderServiceExtensions {
         return service;
     }
 
-    public static <TService> List<TService> GetServices(IServiceProvider provider, Class<? extends List> servicesType,Class<TService> itemType) {
+    public static <TService> List<TService> GetServices(IServiceProvider provider, Class<? extends List> servicesType, Class<TService> itemType) {
         if (provider == null) {
             throw new ArgumentNullException("provider");
         }
 
-        return ServiceProviderServiceExtensions.GetRequiredService(provider, servicesType,itemType);
+        return ServiceProviderServiceExtensions.GetRequiredService(provider, servicesType, itemType);
     }
 
     public static IServiceScope CreateScope(IServiceProvider provider) {

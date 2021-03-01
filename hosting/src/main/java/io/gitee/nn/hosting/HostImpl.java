@@ -11,8 +11,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
 class HostImpl implements IHost {
-    private List<IHostedService> hostedServices;
     private final IServiceProvider services;
+    private List<IHostedService> hostedServices;
 
     public HostImpl(IServiceProvider services) {
         if (services == null) throw new ArgumentNullException("services");

@@ -6,8 +6,6 @@ import io.gitee.nn.dependencyinjection.abstractions.IServiceScopeFactory;
 import io.gitee.nn.dependencyinjection.abstractions.ServiceDescriptor;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -142,8 +140,8 @@ abstract class ServiceProviderEngine implements IServiceProviderEngine, IService
         ServiceCallSite callSite;
         if (itemType == null) {
             callSite = _callSiteFactory.GetCallSite(serviceType, new CallSiteChain());
-        }else{
-            callSite = _callSiteFactory.GetCallSite(serviceType,itemType,new CallSiteChain());
+        } else {
+            callSite = _callSiteFactory.GetCallSite(serviceType, itemType, new CallSiteChain());
         }
         if (callSite != null) {
 //            DependencyInjectionEventSource.Log.CallSiteBuilt(serviceType, callSite);

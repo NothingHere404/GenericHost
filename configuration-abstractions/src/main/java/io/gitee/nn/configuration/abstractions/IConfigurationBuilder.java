@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface IConfigurationBuilder {
-    Map<String,Object> getProperties();
+    Map<String, Object> getProperties();
 
     List<IConfigurationSource> getSources();
 

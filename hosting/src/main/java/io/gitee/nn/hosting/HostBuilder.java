@@ -123,7 +123,7 @@ public class HostBuilder implements IHostBuilder {
             // Note GetEntryAssembly returns null for the net4x console test runner.
             hostingEnvironment.setApplicationName("DefaultApplicationName");
         }
-        // todo fileprovider
+        // todo fileProvider
 //        hostingEnvironment.ContentRootFileProvider = new PhysicalFileProvider(hostingEnvironment.getContentRootPath());
     }
 

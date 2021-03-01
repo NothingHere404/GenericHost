@@ -15,9 +15,8 @@ public class ActivatorUtilitiesTests {
 
         ServiceB serviceB = ActivatorUtilities.CreateInstance(provider, ServiceB.class);
         ServiceD serviceD = ActivatorUtilities.GetServiceOrCreateInstance(provider, ServiceD.class);
-        int result = 0;
-        if (serviceB == null ||
-                serviceD == null) {
+        int result;
+        if (serviceB == null || serviceD == null) {
             result = -1;
         } else {
             result = 100;

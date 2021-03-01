@@ -9,7 +9,7 @@ public class JavaFxHostedService implements IHostedService {
     @Override
     public CompletableFuture<Void> StartAsync() {
         return CompletableFuture.runAsync(() -> {
-            System.setProperty("jdk.gtk.version","2");
+            System.setProperty("jdk.gtk.version", "2");
             Application.launch(MainApp.class);
         });
     }
