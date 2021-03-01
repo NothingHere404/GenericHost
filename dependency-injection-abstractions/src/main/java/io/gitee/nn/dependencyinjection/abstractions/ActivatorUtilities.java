@@ -18,7 +18,7 @@ public class ActivatorUtilities {
         ConstructorMatcher<T> bestMatcher = null;
         if (!Modifier.isAbstract(instanceType.getModifiers())) {
             for (Constructor<?> constructor : instanceType.getDeclaredConstructors()) {
-                ConstructorMatcher<T> matcher = new ConstructorMatcher<T>((Constructor<T>) constructor);
+                ConstructorMatcher<T> matcher = new ConstructorMatcher<>((Constructor<T>) constructor);
                 boolean isPreferred = constructor.getAnnotation(ActivatorUtilitiesConstructor.class) != null;
                 int length = matcher.Match(parameters);
                 if (isPreferred) {
