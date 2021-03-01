@@ -187,7 +187,7 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationInstance");
         }
 
-        var serviceDescriptor = new ServiceDescriptor(serviceType, implementationInstance);
+        ServiceDescriptor serviceDescriptor = new ServiceDescriptor(serviceType, implementationInstance);
         services.add(serviceDescriptor);
         return services;
     }
@@ -197,7 +197,7 @@ public class ServiceCollectionServiceExtensions {
             Class<TService> serviceType,
             Class<TImplementation> implementationType,
             ServiceLifetime lifetime) {
-        var descriptor = new ServiceDescriptor(serviceType, implementationType, lifetime);
+        ServiceDescriptor descriptor = new ServiceDescriptor(serviceType, implementationType, lifetime);
         collection.add(descriptor);
         return collection;
     }
@@ -207,7 +207,7 @@ public class ServiceCollectionServiceExtensions {
             Class<TService> serviceType,
             Function<IServiceProvider, ?> implementationFactory,
             ServiceLifetime lifetime) {
-        var descriptor = new ServiceDescriptor(serviceType, implementationFactory, lifetime);
+        ServiceDescriptor descriptor = new ServiceDescriptor(serviceType, implementationFactory, lifetime);
         collection.add(descriptor);
         return collection;
     }

@@ -1,4 +1,4 @@
-rootProject.name = "LearnHost"
+rootProject.name = "GenericHost"
 include("DependencyInjectionAbstractions")
 include("DependencyInjection")
 include("HostingAbstractions")

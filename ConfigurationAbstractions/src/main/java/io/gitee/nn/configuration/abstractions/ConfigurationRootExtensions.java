@@ -7,7 +7,7 @@ import java.util.*;
 public class ConfigurationRootExtensions {
 
     public static String GetDebugView(IConfigurationRoot root) {
-        var builder = new StringBuilder();
+        StringBuilder builder = new StringBuilder();
 
         RecurseChildren(root, builder, root.GetChildren(), "");
 
