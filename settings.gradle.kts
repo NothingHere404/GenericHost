@@ -1,9 +1,9 @@
 rootProject.name = "GenericHost"
-include("DependencyInjectionAbstractions")
-include("DependencyInjection")
-include("HostingAbstractions")
-include("Hosting")
-include("HostingAbstractions")
-include("ConfigurationAbstractions")
-include("System")
-include("Configuration")
+
+include("configuration")
+include("configuration-abstractions")
+include("dependency-injection")
+include("dependency-injection-abstractions")
+include("hosting")
+include("hosting-abstractions")
+include("system")

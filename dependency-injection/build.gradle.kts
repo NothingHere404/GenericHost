@@ -1,7 +1,11 @@
+repositories{
+    jcenter()
+    mavenCentral()
+}
+
 dependencies {
-    implementation(project(":Configuration"))
-    implementation(project(":HostingAbstractions"))
-    implementation(project(":DependencyInjection"))
+    api(project(":dependency-injection-abstractions"))
+    implementation("org.jetbrains:annotations:20.1.0")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.6.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
 }
