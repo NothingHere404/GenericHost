@@ -14,25 +14,27 @@ import io.gitee.nn.dependencyinjection.abstractions.extensions.ServiceCollection
 import io.gitee.nn.hosting.abstractions.*;
 import io.gitee.nn.system.ArgumentNullException;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class HostBuilder implements IHostBuilder {
-    private List<Consumer<IConfigurationBuilder>> configureHostConfigActions = new ArrayList<>();
-    private List<BiConsumer<HostBuilderContext, IConfigurationBuilder>> configureAppConfigActions = new ArrayList<>();
-    private List<BiConsumer<HostBuilderContext, IServiceCollection>> configureServicesActions = new ArrayList<>();
-    private List<IConfigureContainerAdapter> configureContainerActions = new ArrayList<>();
-    private IServiceFactoryAdapter serviceProviderFactory = new ServiceFactoryAdapter<IServiceCollection>(new DefaultServiceProviderFactory());
+    private final List<Consumer<IConfigurationBuilder>> configureHostConfigActions = new ArrayList<>();
+    private final List<BiConsumer<HostBuilderContext, IConfigurationBuilder>> configureAppConfigActions = new ArrayList<>();
+    private final List<BiConsumer<HostBuilderContext, IServiceCollection>> configureServicesActions = new ArrayList<>();
+    private final List<IConfigureContainerAdapter> configureContainerActions = new ArrayList<>();
+    private final Map<Object, Object> properties = new HashMap<>();
+    private IServiceFactoryAdapter serviceProviderFactory = new ServiceFactoryAdapter<>(new DefaultServiceProviderFactory());
     private boolean hostBuilt;
     private IConfiguration hostConfiguration;
     private IConfiguration appConfiguration;
     private HostBuilderContext hostBuilderContext;
     private HostingEnvironment hostingEnvironment;
     private IServiceProvider appServices;
-
-    private Map<Object, Object> properties = new HashMap<>();
 
     @Override
     public Map<Object, Object> getProperties() {
@@ -79,7 +81,7 @@ public class HostBuilder implements IHostBuilder {
     public <TContainerBuilder> IHostBuilder ConfigureContainer(BiConsumer<HostBuilderContext, TContainerBuilder> configureDelegate) {
         if (configureDelegate == null)
             throw new ArgumentNullException("configureDelegate");
-        configureContainerActions.add(new ConfigureContainerAdapter<TContainerBuilder>(configureDelegate));
+        configureContainerActions.add(new ConfigureContainerAdapter<>(configureDelegate));
         return this;
     }
 
@@ -111,7 +113,10 @@ public class HostBuilder implements IHostBuilder {
         hostingEnvironment = new HostingEnvironment();
         hostingEnvironment.setApplicationName(hostConfiguration.get(HostDefaults.ApplicationKey));
         String environmentName = hostConfiguration.get(HostDefaults.EnvironmentKey);
-        hostingEnvironment.setEnvironmentName(Objects.requireNonNullElse(environmentName, Environments.Production));
+        if (environmentName == null) {
+            environmentName = Environments.Production;
+        }
+        hostingEnvironment.setEnvironmentName(environmentName);
         hostingEnvironment.setContentRootPath(".");
 
         if (hostingEnvironment.getApplicationName() == null || hostingEnvironment.getApplicationName().isEmpty()) {
@@ -143,11 +148,12 @@ public class HostBuilder implements IHostBuilder {
 
     private void CreateServiceProvider() {
         IServiceCollection services = new ServiceCollection();
-        ServiceCollectionServiceExtensions.AddSingleton(services, IHostEnvironment.class, hostingEnvironment);
-        ServiceCollectionServiceExtensions.AddSingleton(services, hostBuilderContext.getClass(), hostBuilderContext);
-        ServiceCollectionServiceExtensions.AddSingleton(services, IConfiguration.class, serviceProvider -> appConfiguration);
+        ServiceCollectionServiceExtensions.withServices(services)
+                .AddSingleton(IHostEnvironment.class, hostingEnvironment)
+                .AddSingleton(hostBuilderContext.getClass(), hostBuilderContext)
+                .AddSingleton(IConfiguration.class, serviceProvider -> appConfiguration)
 
-        ServiceCollectionServiceExtensions.AddSingleton(services, IHost.class, serviceProvider -> new HostImpl(appServices));
+                .AddSingleton(IHost.class, serviceProvider -> new HostImpl(appServices));
 
 
         for (BiConsumer<HostBuilderContext, IServiceCollection> configureServicesAction : configureServicesActions) {

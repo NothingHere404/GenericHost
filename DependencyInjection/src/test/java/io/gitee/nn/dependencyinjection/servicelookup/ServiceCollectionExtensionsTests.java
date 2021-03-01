@@ -12,19 +12,19 @@ import java.util.List;
 public class ServiceCollectionExtensionsTests {
     public static void main(String[] args) {
         IServiceCollection descriptors = new ServiceCollection();
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, ServiceA.class);
-        ServiceCollectionServiceExtensions.AddScoped(descriptors, ServiceB.class);
-        ServiceCollectionServiceExtensions.AddSingleton(descriptors, IServiceC.class, ServiceC.class);
-
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceD.class, ServiceD.class);
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceE.class, ServiceE.class);
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceF.class, ServiceF.class);
-
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceG.class, ServiceG.class);
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, Logger.class);
-
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceH.class, ServiceH1.class);
-        ServiceCollectionServiceExtensions.AddTransient(descriptors, IServiceH.class, ServiceH2.class);
+        ServiceCollectionServiceExtensions
+                .withServices(descriptors)
+                .AddTransient(ServiceA.class)
+                .AddScoped(ServiceB.class)
+                .AddSingleton(IServiceC.class, ServiceC.class)
+                .AddTransient(IServiceD.class, ServiceD.class)
+                .AddTransient(IServiceE.class, ServiceE.class)
+                .AddTransient(IServiceF.class, ServiceF.class)
+                .AddTransient(IServiceG.class, ServiceG.class)
+                .AddTransient(Logger.class)
+                .AddTransient(IServiceH.class, ServiceH1.class)
+                .AddTransient(IServiceH.class, ServiceH2.class)
+                .toServiceCollection();
 
         ServiceProvider provider = ServiceCollectionContainerBuilderExtensions.BuildServiceProvider(descriptors);
         if (
@@ -41,7 +41,7 @@ public class ServiceCollectionExtensionsTests {
         }
 
         int hServices = 0;
-        List<IServiceH> arrayList = ServiceProviderServiceExtensions.GetServices(provider, ArrayList.class,IServiceH.class);
+        List<IServiceH> arrayList = ServiceProviderServiceExtensions.GetServices(provider, ArrayList.class, IServiceH.class);
         for (IServiceH h : arrayList) {
             hServices++;
             if (h == null) {

@@ -21,7 +21,7 @@ public class ConfigurationRoot implements IConfigurationRoot, AutoCloseable {
         changeTokenRegistrations = new ArrayList<>();
         for (IConfigurationProvider provider : providers) {
             provider.Load();
-            changeTokenRegistrations.add(() -> RaiseChanged());
+            changeTokenRegistrations.add(this::RaiseChanged);
         }
     }
 

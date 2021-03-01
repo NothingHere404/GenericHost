@@ -1,19 +1,31 @@
 package io.gitee.nn.dependencyinjection.abstractions.extensions;
 
-import io.gitee.nn.dependencyinjection.abstractions.*;
+import io.gitee.nn.dependencyinjection.abstractions.IServiceCollection;
+import io.gitee.nn.dependencyinjection.abstractions.IServiceProvider;
+import io.gitee.nn.dependencyinjection.abstractions.ServiceDescriptor;
+import io.gitee.nn.dependencyinjection.abstractions.ServiceLifetime;
 import io.gitee.nn.system.ArgumentNullException;
 
 import java.util.function.Function;
 
 public class ServiceCollectionServiceExtensions {
-    public static <TService, TImplementation extends TService> IServiceCollection AddTransient(
-            IServiceCollection services,
-            Class<TService> serviceType,
-            Class<TImplementation> implementationType
-    ) {
+    private final IServiceCollection services;
+
+    public ServiceCollectionServiceExtensions(IServiceCollection services) {
+        this.services = services;
+    }
+
+    public static ServiceCollectionServiceExtensions withServices(IServiceCollection services) {
         if (services == null) {
             throw new ArgumentNullException("services");
         }
+        return new ServiceCollectionServiceExtensions(services);
+    }
+
+    public <TService, TImplementation extends TService> ServiceCollectionServiceExtensions AddTransient(
+            Class<TService> serviceType,
+            Class<TImplementation> implementationType
+    ) {
 
         if (serviceType == null) {
             throw new ArgumentNullException("serviceType");
@@ -23,11 +35,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationType");
         }
 
-        return Add(services, serviceType, implementationType, ServiceLifetime.Transient);
+        return Add(serviceType, implementationType, ServiceLifetime.Transient);
     }
 
-    public static <TService> IServiceCollection AddTransient(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddTransient(
             Class<TService> serviceType,
             Function<IServiceProvider, Object> implementationFactory
     ) {
@@ -43,11 +54,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationFactory");
         }
 
-        return Add(services, serviceType, implementationFactory, ServiceLifetime.Transient);
+        return Add(serviceType, implementationFactory, ServiceLifetime.Transient);
     }
 
-    public static <TService> IServiceCollection AddTransient(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddTransient(
             Class<TService> serviceType
     ) {
         if (services == null) {
@@ -58,11 +68,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("serviceType");
         }
 
-        return ServiceCollectionServiceExtensions.AddTransient(services, serviceType, serviceType);
+        return AddTransient(serviceType, serviceType);
     }
 
-    public static <TService, TImplementation extends TService > IServiceCollection AddScoped(
-            IServiceCollection services,
+    public <TService, TImplementation extends TService> ServiceCollectionServiceExtensions AddScoped(
             Class<TService> serviceType,
             Class<TImplementation> implementationType
     ) {
@@ -78,11 +87,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationType");
         }
 
-        return Add(services, serviceType, implementationType, ServiceLifetime.Scoped);
+        return Add(serviceType, implementationType, ServiceLifetime.Scoped);
     }
 
-    public static <TService> IServiceCollection AddScoped(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddScoped(
             Class<TService> serviceType,
             Function<IServiceProvider, Object> implementationFactory
     ) {
@@ -98,11 +106,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationFactory");
         }
 
-        return Add(services, serviceType, implementationFactory, ServiceLifetime.Scoped);
+        return Add(serviceType, implementationFactory, ServiceLifetime.Scoped);
     }
 
-    public static <TService> IServiceCollection AddScoped(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddScoped(
             Class<TService> serviceType
     ) {
         if (services == null) {
@@ -113,11 +120,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException(("serviceType"));
         }
 
-        return ServiceCollectionServiceExtensions.AddScoped(services, serviceType, serviceType);
+        return AddScoped(serviceType, serviceType);
     }
 
-    public static <TService, TImplementation extends TService> IServiceCollection AddSingleton(
-            IServiceCollection services,
+    public <TService, TImplementation extends TService> ServiceCollectionServiceExtensions AddSingleton(
             Class<TService> serviceType,
             Class<TImplementation> implementationType) {
         if (services == null) {
@@ -132,11 +138,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationType");
         }
 
-        return Add(services, serviceType, implementationType, ServiceLifetime.Singleton);
+        return Add(serviceType, implementationType, ServiceLifetime.Singleton);
     }
 
-    public static <TService> IServiceCollection AddSingleton(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddSingleton(
             Class<TService> serviceType,
             Function<IServiceProvider, TService> implementationFactory
     ) {
@@ -152,11 +157,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException("implementationFactory");
         }
 
-        return Add(services, serviceType, implementationFactory, ServiceLifetime.Singleton);
+        return Add(serviceType, implementationFactory, ServiceLifetime.Singleton);
     }
 
-    public static <TService> IServiceCollection AddSingleton(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddSingleton(
             Class<TService> serviceType
     ) {
         if (services == null) {
@@ -167,11 +171,10 @@ public class ServiceCollectionServiceExtensions {
             throw new ArgumentNullException(("serviceType"));
         }
 
-        return ServiceCollectionServiceExtensions.AddSingleton(services, serviceType, serviceType);
+        return AddSingleton(serviceType, serviceType);
     }
 
-    public static <TService> IServiceCollection AddSingleton(
-            IServiceCollection services,
+    public <TService> ServiceCollectionServiceExtensions AddSingleton(
             Class<TService> serviceType,
             Object implementationInstance
     ) {
@@ -189,26 +192,28 @@ public class ServiceCollectionServiceExtensions {
 
         ServiceDescriptor serviceDescriptor = new ServiceDescriptor(serviceType, implementationInstance);
         services.add(serviceDescriptor);
-        return services;
+        return this;
     }
 
-    private static <TService, TImplementation extends TService> IServiceCollection Add(
-            IServiceCollection collection,
+    private <TService, TImplementation extends TService> ServiceCollectionServiceExtensions Add(
             Class<TService> serviceType,
             Class<TImplementation> implementationType,
             ServiceLifetime lifetime) {
         ServiceDescriptor descriptor = new ServiceDescriptor(serviceType, implementationType, lifetime);
-        collection.add(descriptor);
-        return collection;
+        services.add(descriptor);
+        return this;
     }
 
-    private static <TService> IServiceCollection Add(
-            IServiceCollection collection,
+    private <TService> ServiceCollectionServiceExtensions Add(
             Class<TService> serviceType,
             Function<IServiceProvider, ?> implementationFactory,
             ServiceLifetime lifetime) {
         ServiceDescriptor descriptor = new ServiceDescriptor(serviceType, implementationFactory, lifetime);
-        collection.add(descriptor);
-        return collection;
+        services.add(descriptor);
+        return this;
+    }
+
+    public IServiceCollection toServiceCollection() {
+        return services;
     }
 }

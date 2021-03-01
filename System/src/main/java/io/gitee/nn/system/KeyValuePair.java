@@ -1,17 +1,18 @@
 package io.gitee.nn.system;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class KeyValuePair<K, V> implements Serializable {
 
     /**
      * Key of this <code>Pair</code>.
      */
-    private K key;
+    private final K key;
     /**
      * Value of this this <code>Pair</code>.
      */
-    private V value;
+    private final V value;
 
     /**
      * Creates a new pair
@@ -87,14 +88,14 @@ public class KeyValuePair<K, V> implements Serializable {
      * @return <code>true</code> if the given <code>Object</code> is
      * equal to this <code>Pair</code> else <code>false</code>
      */
+    @SuppressWarnings("rawtypes")
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o instanceof KeyValuePair) {
             KeyValuePair pair = (KeyValuePair) o;
-            if (key != null ? !key.equals(pair.key) : pair.key != null) return false;
-            if (value != null ? !value.equals(pair.value) : pair.value != null) return false;
-            return true;
+            if (!Objects.equals(key, pair.key)) return false;
+            return Objects.equals(value, pair.value);
         }
         return false;
     }

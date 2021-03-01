@@ -23,10 +23,10 @@ class ServiceFactoryAdapter<TContainerBuilder> implements IServiceFactoryAdapter
     {
         if (contextResolver==null)
             throw new ArgumentNullException("contextResolver");
-        contextResolver = contextResolver;
+        this.contextResolver = contextResolver;
         if (factoryResolver==null)
              throw new ArgumentNullException("factoryResolver");
-        factoryResolver = factoryResolver;
+        this.factoryResolver = factoryResolver;
     }
 
     @Override

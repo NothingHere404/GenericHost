@@ -7,7 +7,7 @@ import java.util.concurrent.CompletableFuture;
 public interface IHost {
     IServiceProvider getServices();
 
-    CompletableFuture StartAsync();
+    CompletableFuture<?> StartAsync();
 
-    CompletableFuture StopAsync();
+    CompletableFuture<?> StopAsync();
 }

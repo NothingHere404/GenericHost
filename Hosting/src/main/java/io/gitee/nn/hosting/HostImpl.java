@@ -12,7 +12,7 @@ import java.util.concurrent.ExecutionException;
 
 class HostImpl implements IHost {
     private List<IHostedService> hostedServices;
-    private IServiceProvider services;
+    private final IServiceProvider services;
 
     public HostImpl(IServiceProvider services) {
         if (services == null) throw new ArgumentNullException("services");
@@ -26,7 +26,7 @@ class HostImpl implements IHost {
     }
 
     @Override
-    public CompletableFuture StartAsync() {
+    public CompletableFuture<?> StartAsync() {
         return CompletableFuture.runAsync(() -> {
             hostedServices = ServiceProviderServiceExtensions.GetServices(services, List.class, IHostedService.class);
 
@@ -44,7 +44,7 @@ class HostImpl implements IHost {
     }
 
     @Override
-    public CompletableFuture StopAsync() {
+    public CompletableFuture<?> StopAsync() {
         return CompletableFuture.runAsync(() -> {
             CompletableFuture<?>[] completableFutures = new CompletableFuture[hostedServices.size()];
             for (int i = 0; i < hostedServices.size(); i++) {

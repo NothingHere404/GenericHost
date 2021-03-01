@@ -25,11 +25,10 @@ public class Program {
                 .ConfigureAppConfiguration((context, builder) -> {
 
                 })
-                .ConfigureServices((context, services) -> {
-                    ServiceCollectionServiceExtensions.AddSingleton(services, MainView.class);
-                    ServiceCollectionServiceExtensions.AddSingleton(services, MainScene.class);
-                    ServiceCollectionServiceExtensions.AddSingleton(services, MainApp.class, MainApp.class);
-                    ServiceCollectionServiceExtensions.AddSingleton(services, IHostedService.class, JavaFxHostedService.class);
-                });
+                .ConfigureServices((context, services) -> ServiceCollectionServiceExtensions.withServices(services)
+                        .AddSingleton(MainView.class)
+                        .AddSingleton(MainScene.class)
+                        .AddSingleton(MainApp.class, MainApp.class)
+                        .AddSingleton(IHostedService.class, JavaFxHostedService.class));
     }
 }

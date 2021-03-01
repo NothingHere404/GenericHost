@@ -3,10 +3,10 @@ package io.gitee.nn.dependencyinjection.servicelookup;
 import java.util.Objects;
 
 class ServiceCacheKey {
-    public static ServiceCacheKey Empty = new ServiceCacheKey(null, 0);
+    public static final ServiceCacheKey Empty = new ServiceCacheKey(null, 0);
 
-    private Class<?> Type;
-    private int Slot;
+    private final Class<?> Type;
+    private final int Slot;
 
     public ServiceCacheKey(Class<?> type, int slot) {
         Type = type;

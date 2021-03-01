@@ -7,7 +7,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class JavaFxHostedService implements IHostedService {
     @Override
-    public CompletableFuture StartAsync() {
+    public CompletableFuture<Void> StartAsync() {
         return CompletableFuture.runAsync(() -> {
             System.setProperty("jdk.gtk.version","2");
             Application.launch(MainApp.class);
@@ -15,7 +15,7 @@ public class JavaFxHostedService implements IHostedService {
     }
 
     @Override
-    public CompletableFuture StopAsync() {
+    public CompletableFuture<Void> StopAsync() {
         return CompletableFuture.completedFuture(null);
     }
 }

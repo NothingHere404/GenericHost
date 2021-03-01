@@ -63,9 +63,9 @@ class CallSiteFactory {
         callSiteChain.CheckCircularDependency(serviceType);
 
         ServiceCallSite callSite = TryCreateExact(serviceType, callSiteChain);
-        if (callSite == null) {
-            callSite = TryCreateOpenGeneric(serviceType, callSiteChain);
-        }
+//        if (callSite == null) {
+//            callSite = TryCreateOpenGeneric(serviceType, callSiteChain);
+//        }
         if (callSite == null && itemType != null) {
             callSite = TryCreateList(serviceType, itemType, callSiteChain);
         }
@@ -85,16 +85,16 @@ class CallSiteFactory {
         return null;
     }
 
-    private ServiceCallSite TryCreateOpenGeneric(Class<?> serviceType, CallSiteChain callSiteChain) {
-        // todo 实现泛型类创建
-//        ServiceDescriptorCacheItem descriptor =null;
-//        if (descriptor!=null){
-//            return TryCreateOpenGeneric(descriptor.getLast(), serviceType, callSiteChain, DefaultSlot, true);
-//        }
-        return null;
-    }
+//    private ServiceCallSite TryCreateOpenGeneric(Class<?> serviceType, CallSiteChain callSiteChain) {
+    // todo 实现泛型类创建
+////        ServiceDescriptorCacheItem descriptor =null;
+////        if (descriptor!=null){
+////            return TryCreateOpenGeneric(descriptor.getLast(), serviceType, callSiteChain, DefaultSlot, true);
+////        }
+//        return null;
+//    }
 
-    private ServiceCallSite TryCreateList(Class<?> serviceType,Class<?> itemType, CallSiteChain callSiteChain) {
+    private ServiceCallSite TryCreateList(Class<?> serviceType, Class<?> itemType, CallSiteChain callSiteChain) {
         try {
             callSiteChain.Add(serviceType);
             if (List.class.isAssignableFrom(serviceType)) {
@@ -121,9 +121,9 @@ class CallSiteFactory {
                     for (int i = _descriptors.length - 1; i > 0; i--) {
                         ServiceDescriptor descriptor = _descriptors[i];
                         ServiceCallSite callSite = TryCreateExact(descriptor, itemType, callSiteChain, slot);
-                        if (callSite == null) {
-                            callSite = TryCreateOpenGeneric(descriptor, itemType, callSiteChain, slot, false);
-                        }
+//                        if (callSite == null) {
+//                            callSite = TryCreateOpenGeneric(descriptor, itemType, callSiteChain, slot, false);
+//                        }
 
                         if (callSite != null) {
                             slot++;
@@ -250,9 +250,9 @@ class CallSiteFactory {
         }
     }
 
-    private ServiceCallSite TryCreateOpenGeneric(ServiceDescriptor descriptor, Class<?> serviceType, CallSiteChain callSiteChain, int slot, boolean throwOnConstraintViolation) {
-        return null;
-    }
+//    private ServiceCallSite TryCreateOpenGeneric(ServiceDescriptor descriptor, Class<?> serviceType, CallSiteChain callSiteChain, int slot, boolean throwOnConstraintViolation) {
+//        return null;
+//    }
 
     private ServiceCallSite[] CreateArgumentCallSites(
             Class<?> implementationType,
@@ -307,7 +307,7 @@ class CallSiteFactory {
 
         public ServiceDescriptor get(int index) {
             if (index >= getCount()) {
-                throw new IndexOutOfBoundsException(index);
+                throw new ArrayIndexOutOfBoundsException(index);
             }
 
             if (index == 0) {
@@ -338,7 +338,10 @@ class CallSiteFactory {
                 newCacheItem._item = descriptor;
             } else {
                 newCacheItem._item = _item;
-                newCacheItem._items = Objects.requireNonNullElseGet(_items, ArrayList::new);
+                if (_items == null) {
+                    _items = new ArrayList<>();
+                }
+                newCacheItem._items = _items;
                 newCacheItem._items.add(descriptor);
             }
             return newCacheItem;

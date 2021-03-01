@@ -1,7 +1,7 @@
 package io.gitee.nn.dependencyinjection.servicelookup;
 
 public abstract class ServiceCallSite {
-    public ResultCache Cache;
+    public final ResultCache Cache;
 
     protected ServiceCallSite(ResultCache cache) {
         Cache = cache;

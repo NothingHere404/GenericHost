@@ -3,7 +3,7 @@ package io.gitee.nn.dependencyinjection.servicelookup;
 import io.gitee.nn.dependencyinjection.abstractions.ServiceLifetime;
 
 class ResultCache {
-    public static ResultCache None = new ResultCache(CallSiteResultCacheLocation.None, ServiceCacheKey.Empty);
+    public static final ResultCache None = new ResultCache(CallSiteResultCacheLocation.None, ServiceCacheKey.Empty);
     private CallSiteResultCacheLocation Location;
     private ServiceCacheKey Key;
 

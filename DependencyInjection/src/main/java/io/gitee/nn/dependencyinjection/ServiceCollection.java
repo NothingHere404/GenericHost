@@ -2,6 +2,7 @@ package io.gitee.nn.dependencyinjection;
 
 import io.gitee.nn.dependencyinjection.abstractions.IServiceCollection;
 import io.gitee.nn.dependencyinjection.abstractions.ServiceDescriptor;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
@@ -35,7 +36,7 @@ public class ServiceCollection implements IServiceCollection {
 
     @Deprecated
     @Override
-    public <T> T[] toArray(T[] a) {
+    public <T> T[] toArray(T @NotNull [] a) {
         return _descriptors.toArray(a);
     }
 
@@ -50,27 +51,27 @@ public class ServiceCollection implements IServiceCollection {
     }
 
     @Override
-    public boolean containsAll(Collection<?> c) {
+    public boolean containsAll(@NotNull Collection<?> c) {
         return _descriptors.containsAll(c);
     }
 
     @Override
-    public boolean addAll(Collection<? extends ServiceDescriptor> c) {
+    public boolean addAll(@NotNull Collection<? extends ServiceDescriptor> c) {
         return _descriptors.addAll(c);
     }
 
     @Override
-    public boolean addAll(int index, Collection<? extends ServiceDescriptor> c) {
+    public boolean addAll(int index, @NotNull Collection<? extends ServiceDescriptor> c) {
         return _descriptors.addAll(index, c);
     }
 
     @Override
-    public boolean removeAll(Collection<?> c) {
+    public boolean removeAll(@NotNull Collection<?> c) {
         return _descriptors.removeAll(c);
     }
 
     @Override
-    public boolean retainAll(Collection<?> c) {
+    public boolean retainAll(@NotNull Collection<?> c) {
         return _descriptors.retainAll(c);
     }
 
