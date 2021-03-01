@@ -1,6 +1,10 @@
 allprojects {
     group = "io.gitee.nn"
     version = "1.0"
+    repositories {
+        jcenter()
+        mavenCentral()
+    }
 }
 
 subprojects {
