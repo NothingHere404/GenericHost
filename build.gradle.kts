@@ -8,7 +8,7 @@ subprojects {
     apply(plugin = "maven")
 
     tasks.withType<JavaCompile> {
-        sourceCompatibility = JavaVersion.VERSION_11.name
-        targetCompatibility = JavaVersion.VERSION_11.name
+        sourceCompatibility = "11"
+        targetCompatibility = "11"
     }
 }
