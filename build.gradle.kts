@@ -4,7 +4,7 @@ allprojects {
 }
 
 subprojects {
-    apply(plugin = "java-library")
+    apply(plugin = "java")
     apply(plugin = "maven")
 
     tasks.withType<JavaCompile> {

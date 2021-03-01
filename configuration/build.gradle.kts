@@ -1,3 +1,3 @@
 dependencies {
-    api(project(":configuration-abstractions"))
+    compile(project(":configuration-abstractions"))
 }
