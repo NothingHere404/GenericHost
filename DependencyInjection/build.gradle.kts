@@ -1,3 +1,8 @@
+repositories{
+    jcenter()
+    mavenCentral()
+}
+
 dependencies {
     api(project(":DependencyInjectionAbstractions"))
     implementation("org.jetbrains:annotations:20.1.0")
