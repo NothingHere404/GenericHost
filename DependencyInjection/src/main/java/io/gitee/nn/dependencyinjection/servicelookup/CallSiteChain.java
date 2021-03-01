@@ -29,7 +29,7 @@ class CallSiteChain {
     }
 
     private String CreateCircularDependencyExceptionMessage(Class<?> type) {
-        var messageBuilder = new StringBuilder();
+        StringBuilder messageBuilder = new StringBuilder();
         messageBuilder.append(String.format("类型: {%s} 陷入了以来关系环中", type.getName()));
         messageBuilder.append("\n");
 

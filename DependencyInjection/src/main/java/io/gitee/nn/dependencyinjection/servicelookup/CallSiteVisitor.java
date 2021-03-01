@@ -3,24 +3,37 @@ package io.gitee.nn.dependencyinjection.servicelookup;
 
 abstract class CallSiteVisitor<TArgument, TResult> {
     protected TResult VisitCallSite(ServiceCallSite callSite, TArgument argument) {
-        return switch (callSite.Cache.getLocation()) {
-            case Root -> VisitRootCache(callSite, argument);
-            case Scope -> VisitScopeCache(callSite, argument);
-            case Dispose -> VisitDisposeCache(callSite, argument);
-            case None -> VisitNoCache(callSite, argument);
-        };
+        switch (callSite.Cache.getLocation()) {
+            case Root:
+                return VisitRootCache(callSite, argument);
+            case Scope:
+                return VisitScopeCache(callSite, argument);
+            case Dispose:
+                return VisitDisposeCache(callSite, argument);
+            case None:
+                return VisitNoCache(callSite, argument);
+            default:
+                throw new IllegalArgumentException();
+        }
     }
 
     protected TResult VisitCallSiteMain(ServiceCallSite callSite, TArgument argument) {
-        return switch (callSite.getKind()) {
-            case Factory -> VisitFactory((FactoryCallSite) callSite, argument);
-            case List -> VisitList((ListCallSite) callSite, argument);
-            case Constructor -> VisitConstructor((ConstructorCallSite) callSite, argument);
-            case Constant -> VisitConstant((ConstantCallSite) callSite, argument);
-            case ServiceProvider -> VisitServiceProvider((ServiceProviderCallSite) callSite, argument);
-            case ServiceScopeFactory -> VisitServiceScopeFactory((ServiceScopeFactoryCallSite) callSite, argument);
-            default -> throw new RuntimeException(callSite.getClass() + " 不被支持");
-        };
+        switch (callSite.getKind()) {
+            case Factory:
+                return VisitFactory((FactoryCallSite) callSite, argument);
+            case List:
+                return VisitList((ListCallSite) callSite, argument);
+            case Constructor:
+                return VisitConstructor((ConstructorCallSite) callSite, argument);
+            case Constant:
+                return VisitConstant((ConstantCallSite) callSite, argument);
+            case ServiceProvider:
+                return VisitServiceProvider((ServiceProviderCallSite) callSite, argument);
+            case ServiceScopeFactory:
+                return VisitServiceScopeFactory((ServiceScopeFactoryCallSite) callSite, argument);
+            default:
+                throw new RuntimeException(callSite.getClass() + " 不被支持");
+        }
     }
 
     protected TResult VisitNoCache(ServiceCallSite callSite, TArgument argument) {

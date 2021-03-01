@@ -1,9 +1,7 @@
 package io.gitee.nn.dependencyinjection.servicelookup;
 
-import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -45,11 +43,11 @@ final class CallSiteRuntimeResolver extends CallSiteVisitor<CallSiteRuntimeResol
 
         // todo 实现锁
 
-        try {
-            return ResolveService(callSite, context, lockType, context.Scope.getEngine().getRoot());
-        } finally {
-            // todo 实现解锁
-        }
+//        try {
+        return ResolveService(callSite, context, lockType, context.Scope.getEngine().getRoot());
+//        } finally {
+//            // todo 实现解锁
+//        }
     }
 
     @Override
@@ -61,16 +59,16 @@ final class CallSiteRuntimeResolver extends CallSiteVisitor<CallSiteRuntimeResol
 
     private Object VisitCache(ServiceCallSite callSite, RuntimeResolverContext context, ServiceProviderEngineScope serviceProviderEngine, RuntimeResolverLock lockType) {
         // todo 实现锁
-        Map<ServiceCacheKey, Object> resolvedServices = serviceProviderEngine.getResolvedServices();
-        if ((context.AcquiredLocks.getValue() & lockType.getValue()) == 0) {
-            // todo 实现锁
-        }
+//        Map<ServiceCacheKey, Object> resolvedServices = serviceProviderEngine.getResolvedServices();
+//        if ((context.AcquiredLocks.getValue() & lockType.getValue()) == 0) {
+//            // todo 实现锁
+//        }
 
-        try {
-            return ResolveService(callSite, context, lockType, serviceProviderEngine);
-        } finally {
-            // todo 实现锁
-        }
+//        try {
+        return ResolveService(callSite, context, lockType, serviceProviderEngine);
+//        } finally {
+//            // todo 实现锁
+//        }
     }
 
     private Object ResolveService(ServiceCallSite callSite, RuntimeResolverContext context, RuntimeResolverLock lockType, ServiceProviderEngineScope serviceProviderEngine) {
@@ -131,12 +129,16 @@ final class CallSiteRuntimeResolver extends CallSiteVisitor<CallSiteRuntimeResol
         }
 
         public static RuntimeResolverLock ValueOf(int value) {
-            return switch (value) {
-                case 0 -> None;
-                case 1 -> Scope;
-                case 2 -> Root;
-                default -> throw new IndexOutOfBoundsException();
-            };
+            switch (value) {
+                case 0:
+                    return None;
+                case 1:
+                    return Scope;
+                case 2:
+                    return Root;
+                default:
+                    throw new IndexOutOfBoundsException();
+            }
         }
 
         public int getValue() {
