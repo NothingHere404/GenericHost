@@ -28,7 +28,7 @@ class HostImpl implements IHost {
     @Override
     public CompletableFuture<?> StartAsync() {
         return CompletableFuture.runAsync(() -> {
-            hostedServices = ServiceProviderServiceExtensions.GetServices(services, List.class, IHostedService.class);
+            hostedServices = ServiceProviderServiceExtensions.withProvider(services).GetServices(List.class, IHostedService.class);
 
             CompletableFuture<?>[] completableFutures = new CompletableFuture[hostedServices.size()];
             for (int i = 0; i < hostedServices.size(); i++) {

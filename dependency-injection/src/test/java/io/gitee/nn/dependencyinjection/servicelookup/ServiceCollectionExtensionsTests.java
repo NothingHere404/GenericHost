@@ -41,7 +41,7 @@ public class ServiceCollectionExtensionsTests {
         }
 
         int hServices = 0;
-        List<IServiceH> arrayList = ServiceProviderServiceExtensions.GetServices(provider, ArrayList.class, IServiceH.class);
+        List<IServiceH> arrayList = ServiceProviderServiceExtensions.withProvider(provider).GetServices(ArrayList.class, IServiceH.class);
         for (IServiceH h : arrayList) {
             hServices++;
             if (h == null) {

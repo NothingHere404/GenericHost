@@ -5,11 +5,21 @@ import io.gitee.nn.system.ArgumentNullException;
 import java.util.List;
 
 public class ServiceProviderServiceExtensions {
-    public static <T> T GetService(IServiceProvider provider, Class<T> serviceType) {
+    private final IServiceProvider provider;
+
+    private ServiceProviderServiceExtensions(IServiceProvider serviceProvider) {
+        this.provider = serviceProvider;
+    }
+
+    public static ServiceProviderServiceExtensions withProvider(IServiceProvider serviceProvider) {
+        return new ServiceProviderServiceExtensions(serviceProvider);
+    }
+
+    public <T> T GetService(Class<T> serviceType) {
         return provider.GetService(serviceType);
     }
 
-    public static <T> T GetRequiredService(IServiceProvider provider, Class<T> serviceType) {
+    public <T> T GetRequiredService(Class<T> serviceType) {
         if (provider == null) {
             throw new ArgumentNullException("provider");
         }
@@ -31,7 +41,7 @@ public class ServiceProviderServiceExtensions {
         return service;
     }
 
-    public static <T> List<T> GetRequiredService(IServiceProvider provider, Class<? extends List> serviceType, Class<T> itemType) {
+    public <T> List<T> GetRequiredService(Class<? extends List> serviceType, Class<T> itemType) {
         if (provider == null) {
             throw new ArgumentNullException("provider");
         }
@@ -53,15 +63,15 @@ public class ServiceProviderServiceExtensions {
         return service;
     }
 
-    public static <TService> List<TService> GetServices(IServiceProvider provider, Class<? extends List> servicesType, Class<TService> itemType) {
+    public <TService> List<TService> GetServices(Class<? extends List> servicesType, Class<TService> itemType) {
         if (provider == null) {
             throw new ArgumentNullException("provider");
         }
 
-        return ServiceProviderServiceExtensions.GetRequiredService(provider, servicesType, itemType);
+        return GetRequiredService(servicesType, itemType);
     }
 
-    public static IServiceScope CreateScope(IServiceProvider provider) {
-        return ServiceProviderServiceExtensions.GetRequiredService(provider, IServiceScopeFactory.class).CreateScope();
+    public IServiceScope CreateScope() {
+        return GetRequiredService( IServiceScopeFactory.class).CreateScope();
     }
 }

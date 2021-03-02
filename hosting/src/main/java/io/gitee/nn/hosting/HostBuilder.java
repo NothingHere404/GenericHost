@@ -98,7 +98,7 @@ public class HostBuilder implements IHostBuilder {
         BuildAppConfiguration();
         CreateServiceProvider();
 
-        return ServiceProviderServiceExtensions.GetRequiredService(appServices, IHost.class);
+        return ServiceProviderServiceExtensions.withProvider(appServices).GetRequiredService(IHost.class);
     }
 
     private void BuildHostConfiguration() {
