@@ -129,16 +129,12 @@ final class CallSiteRuntimeResolver extends CallSiteVisitor<CallSiteRuntimeResol
         }
 
         public static RuntimeResolverLock ValueOf(int value) {
-            switch (value) {
-                case 0:
-                    return None;
-                case 1:
-                    return Scope;
-                case 2:
-                    return Root;
-                default:
-                    throw new IndexOutOfBoundsException();
-            }
+            return switch (value) {
+                case 0 -> None;
+                case 1 -> Scope;
+                case 2 -> Root;
+                default -> throw new IndexOutOfBoundsException();
+            };
         }
 
         public int getValue() {

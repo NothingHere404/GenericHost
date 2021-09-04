@@ -28,8 +28,7 @@ public class ServiceProviderServiceExtensions {
             throw new ArgumentNullException("serviceType");
         }
 
-        if (provider instanceof ISupportRequiredService) {
-            ISupportRequiredService requiredServiceSupportingProvider = (ISupportRequiredService) provider;
+        if (provider instanceof ISupportRequiredService requiredServiceSupportingProvider) {
             return requiredServiceSupportingProvider.GetRequiredService(serviceType);
         }
 
@@ -50,8 +49,7 @@ public class ServiceProviderServiceExtensions {
             throw new ArgumentNullException("serviceType");
         }
 
-        if (provider instanceof ISupportRequiredService) {
-            ISupportRequiredService requiredServiceSupportingProvider = (ISupportRequiredService) provider;
+        if (provider instanceof ISupportRequiredService requiredServiceSupportingProvider) {
             return requiredServiceSupportingProvider.GetRequiredService(serviceType, itemType);
         }
 

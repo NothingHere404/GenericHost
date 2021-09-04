@@ -15,9 +15,9 @@ import java.util.function.Function;
 abstract class ServiceProviderEngine implements IServiceProviderEngine, IServiceScopeFactory {
     private final BiFunction<Class<?>, Class<?>, Function<ServiceProviderEngineScope, Object>> _createServiceAccessor;
     private final ServiceProviderEngineScope Root;
-    protected CallSiteRuntimeResolver RuntimeResolver;
-    ConcurrentMap<Class<?>, Function<ServiceProviderEngineScope, Object>> RealizedServices;
-    CallSiteFactory _callSiteFactory;
+    protected final CallSiteRuntimeResolver RuntimeResolver;
+    final ConcurrentMap<Class<?>, Function<ServiceProviderEngineScope, Object>> RealizedServices;
+    final CallSiteFactory _callSiteFactory;
     private IServiceProviderEngineCallback _callback;
     private boolean _disposed;
 

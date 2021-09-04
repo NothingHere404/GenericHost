@@ -1,9 +1,13 @@
+plugins{
+    `java-library`
+}
+
 dependencies {
-    compile(project(":configuration"))
-    compile(project(":hosting-abstractions"))
-    compile(project(":dependency-injection"))
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.6.0")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    api(project(":configuration"))
+    api(project(":hosting-abstractions"))
+    api(project(":dependency-injection"))
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.2")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.7.2")
 }
 
 tasks.getByName<Test>("test") {

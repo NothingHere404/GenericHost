@@ -1,3 +1,7 @@
+plugins{
+    `java-library`
+}
+
 dependencies {
-    compile(project(":system"))
+    api(project(":system"))
 }

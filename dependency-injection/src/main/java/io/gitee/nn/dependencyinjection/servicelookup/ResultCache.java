@@ -14,18 +14,10 @@ class ResultCache {
 
     public ResultCache(ServiceLifetime lifetime, Class<?> type, int slot) {
         switch (lifetime) {
-            case Singleton:
-                Location = CallSiteResultCacheLocation.Root;
-                break;
-            case Scoped:
-                Location = CallSiteResultCacheLocation.Scope;
-                break;
-            case Transient:
-                Location = CallSiteResultCacheLocation.Dispose;
-                break;
-            default:
-                Location = CallSiteResultCacheLocation.None;
-                break;
+            case Singleton -> Location = CallSiteResultCacheLocation.Root;
+            case Scoped -> Location = CallSiteResultCacheLocation.Scope;
+            case Transient -> Location = CallSiteResultCacheLocation.Dispose;
+            default -> Location = CallSiteResultCacheLocation.None;
         }
         Key = new ServiceCacheKey(type, slot);
     }

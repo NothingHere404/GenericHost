@@ -88,12 +88,10 @@ public class KeyValuePair<K, V> implements Serializable {
      * @return <code>true</code> if the given <code>Object</code> is
      * equal to this <code>Pair</code> else <code>false</code>
      */
-    @SuppressWarnings("rawtypes")
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o instanceof KeyValuePair) {
-            KeyValuePair pair = (KeyValuePair) o;
+        if (o instanceof KeyValuePair pair) {
             if (!Objects.equals(key, pair.key)) return false;
             return Objects.equals(value, pair.value);
         }

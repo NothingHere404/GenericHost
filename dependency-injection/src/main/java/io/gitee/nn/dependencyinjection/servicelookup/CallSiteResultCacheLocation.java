@@ -13,16 +13,12 @@ enum CallSiteResultCacheLocation {
     }
 
     public static CallSiteResultCacheLocation ValueOf(int value) {
-        switch (value) {
-            case 0:
-                return Root;
-            case 1:
-                return Scope;
-            case 2:
-                return Dispose;
-            default:
-                return None;
-        }
+        return switch (value) {
+            case 0 -> Root;
+            case 1 -> Scope;
+            case 2 -> Dispose;
+            default -> None;
+        };
     }
 
     public int getValue() {

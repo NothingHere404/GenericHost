@@ -1,3 +1,7 @@
+plugins{
+    `java-library`
+}
+
 dependencies {
-    compile(project(":configuration-abstractions"))
+    api(project(":configuration-abstractions"))
 }
