@@ -1,2 +1,13 @@
-jdk:
-  - openjdk11
+before_install:
+  - wget https://download.bell-sw.com/java/16.0.2+7/bellsoft-jdk16.0.2+7-linux-amd64-full.tar.gz
+  - tar xvf bellsoft-jdk16.0.2+7-linux-amd64-full.tar.gz
+  - export JAVA_HOME=`pwd`/jdk-16.0.2-full/ && export PATH=jdk-16.0.2-full/bin:${PATH}
+install:
+  - ./gradlew :system:build :system:publishToMavenLocal -x :system:test
+  - ./gradlew :configuration-abstractions:build :configuration-abstractions:publishToMavenLocal -x :configuration-abstractions:test
+  - ./gradlew :dependency-injection-abstractions:build :dependency-injection-abstractions:publishToMavenLocal -x :dependency-injection-abstractions:test
+  - ./gradlew :configuration:build :configuration:publishToMavenLocal -x :configuration:test
+  - ./gradlew :dependency-injection:build :dependency-injection:publishToMavenLocal -x :dependency-injection:test
+  - ./gradlew :hosting-abstractions:build :hosting-abstractions:publishToMavenLocal -x :hosting-abstractions:test
+  - ./gradlew :hosting:build :hosting:publishToMavenLocal -x :hosting:test
+  - find . -name "*.jar"
