@@ -31,6 +31,8 @@ public class Program {
                         .AddSingleton(MainApp.class, MainApp.class)
                         .AddSingleton(IOption.class, JavaFxHostOption.class)
                         .AddSingleton(IOption.class, TomcatOption.class)
-                        .AddSingleton(IHostedService.class, JavaFxHostedService.class));
+                        .AddSingleton(IHostedService.class, JavaFxHostedService.class)
+                        .AddSingleton(IHostedService.class, TomcatHostedService.class)
+                );
     }
 }

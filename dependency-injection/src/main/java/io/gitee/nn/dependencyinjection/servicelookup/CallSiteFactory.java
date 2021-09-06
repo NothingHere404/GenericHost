@@ -2,9 +2,7 @@ package io.gitee.nn.dependencyinjection.servicelookup;
 
 import io.gitee.nn.dependencyinjection.abstractions.ServiceDescriptor;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Modifier;
-import java.lang.reflect.Parameter;
+import java.lang.reflect.*;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
@@ -38,10 +36,24 @@ class CallSiteFactory {
         }
     }
 
-    ServiceCallSite GetCallSite(Class<?> serviceType, CallSiteChain callSiteChain) {
-        ServiceCallSite site = _callSiteCache.get(serviceType);
-        if (site != null) return site;
-        return CreateCallSite(serviceType, null, callSiteChain);
+    ServiceCallSite GetCallSite(Type serviceType, CallSiteChain callSiteChain) {
+        if (serviceType instanceof Class<?> serviceClass) {
+            ServiceCallSite site = _callSiteCache.get(serviceClass);
+            if (site != null) return site;
+            return CreateCallSite(serviceClass, null, callSiteChain);
+        }else if (serviceType instanceof ParameterizedType parameterizedType){
+            ListCallSite callSite= (ListCallSite) CreateCallSite(ArrayList.class, (Class<?>) parameterizedType.getRawType(),callSiteChain);
+            for (ServiceCallSite serviceCallSite : callSite.getServiceCallSites()) {
+                if (serviceCallSite instanceof ConstructorCallSite constructorCallSite){
+                    if(constructorCallSite.getConstructor().getDeclaringClass()==parameterizedType.getActualTypeArguments()[0]){
+                        return constructorCallSite;
+                    }
+                }
+            }
+            return null;
+        }else{
+            return null;
+        }
     }
 
     ServiceCallSite GetCallSite(Class<?> serviceType, Class<?> itemType, CallSiteChain callSiteChain) {
@@ -262,7 +274,7 @@ class CallSiteFactory {
     ) {
         ServiceCallSite[] parameterCallSites = new ServiceCallSite[parameters.length];
         for (int index = 0; index < parameters.length; index++) {
-            Class<?> parameterType = parameters[index].getType();
+            Type parameterType = parameters[index].getParameterizedType();
             ServiceCallSite callSite = GetCallSite(parameterType, callSiteChain);
             if (callSite == null) {
                 if (throwIfCallSiteNotFound) {
