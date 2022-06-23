@@ -8,8 +8,8 @@ allprojects {
 
 subprojects {
     tasks.withType<JavaCompile> {
-        sourceCompatibility = "16"
-        targetCompatibility = "16"
+        sourceCompatibility = "17"
+        targetCompatibility = "17"
         options.encoding = "UTF-8"
     }
 }

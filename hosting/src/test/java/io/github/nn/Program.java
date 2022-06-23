@@ -1,6 +1,6 @@
 package io.github.nn;
 
-import io.gitee.nn.dependencyinjection.abstractions.extensions.ServiceCollectionServiceExtensions;
+import io.gitee.nn.dependencyinjection.extensions.ServiceCollectionServiceExtensions;
 import io.gitee.nn.hosting.Host;
 import io.gitee.nn.hosting.abstractions.IHost;
 import io.gitee.nn.hosting.abstractions.IHostBuilder;
@@ -19,10 +19,10 @@ public class Program {
 
     private static IHostBuilder CreateHostBuilder(String[] args) {
         return Host.CreateDefaultBuilder()
-                .ConfigureHostConfiguration(builder -> {
+                .ConfigureHostConfiguration(config -> {
 
                 })
-                .ConfigureAppConfiguration((context, builder) -> {
+                .ConfigureAppConfiguration((context, config) -> {
 
                 })
                 .ConfigureServices((context, services) -> ServiceCollectionServiceExtensions.withServices(services)

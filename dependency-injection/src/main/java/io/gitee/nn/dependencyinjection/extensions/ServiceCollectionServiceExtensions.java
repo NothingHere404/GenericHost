@@ -1,4 +1,4 @@
-package io.gitee.nn.dependencyinjection.abstractions.extensions;
+package io.gitee.nn.dependencyinjection.extensions;
 
 import io.gitee.nn.dependencyinjection.abstractions.IServiceCollection;
 import io.gitee.nn.dependencyinjection.abstractions.IServiceProvider;

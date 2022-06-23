@@ -10,7 +10,7 @@ import io.gitee.nn.dependencyinjection.abstractions.IServiceCollection;
 import io.gitee.nn.dependencyinjection.abstractions.IServiceProvider;
 import io.gitee.nn.dependencyinjection.abstractions.IServiceProviderFactory;
 import io.gitee.nn.dependencyinjection.abstractions.ServiceProviderServiceExtensions;
-import io.gitee.nn.dependencyinjection.abstractions.extensions.ServiceCollectionServiceExtensions;
+import io.gitee.nn.dependencyinjection.extensions.ServiceCollectionServiceExtensions;
 import io.gitee.nn.hosting.abstractions.*;
 import io.gitee.nn.system.ArgumentNullException;
 
