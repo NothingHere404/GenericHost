@@ -1,14 +1,18 @@
 package io.github.nn;
 
 import io.gitee.nn.hosting.abstractions.IHostedService;
-import org.apache.catalina.Context;
-import org.apache.catalina.LifecycleException;
-import org.apache.catalina.LifecycleListener;
+import org.apache.catalina.*;
 import org.apache.catalina.connector.Connector;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.tomcat.util.http.fileupload.FileUtils;
 
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.File;
+import java.io.IOException;
+import java.io.Writer;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -32,10 +36,23 @@ public class TomcatHostedService implements IHostedService {
                 tomcat = new Tomcat();
                 tomcat.setHostname("localhost");
                 tomcat.setBaseDir(tmpdir.getAbsolutePath());
-                tomcat.setPort(0);
+                tomcat.setPort(9900);
 
-                Context context = tomcat.addContext("/", tmpdir.getAbsolutePath());
-                context.addLifecycleListener((LifecycleListener) Class.forName(tomcat.getHost().getConfigClass()).getDeclaredConstructor().newInstance());
+                Context context = tomcat.addContext("", tmpdir.getAbsolutePath());
+
+//                context.addLifecycleListener((LifecycleListener) Class.forName(tomcat.getHost().getConfigClass()).getDeclaredConstructor().newInstance());
+                context.addLifecycleListener(new LifecycleListener() {
+                    @Override
+                    public void lifecycleEvent(LifecycleEvent event) {
+                        if (event.getLifecycle().getState() == LifecycleState.STARTING_PREP){
+                            try {
+                                new WebAppInitializer().onStartup(context.getServletContext());
+                            }catch (Throwable e){
+                                e.printStackTrace();
+                            }
+                        }
+                    }
+                });
 //                context.addLifecycleListener(new EmbeddedWebXmlMountListener());
                 Connector connector = tomcat.getConnector();
                 tomcat.start();

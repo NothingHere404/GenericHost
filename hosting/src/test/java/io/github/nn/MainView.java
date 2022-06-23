@@ -9,6 +9,6 @@ public class MainView extends VBox {
         WebView webView = new WebView();
         getChildren().add(new Button("Button1"));
         getChildren().add(webView);
-        webView.getEngine().load("https://www.baidu.com");
+        webView.getEngine().load("http://localhost:9900");
     }
 }

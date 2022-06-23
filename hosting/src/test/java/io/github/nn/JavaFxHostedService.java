@@ -22,9 +22,7 @@ public class JavaFxHostedService implements IHostedService {
         System.out.println(option.getValue());
         return CompletableFuture.runAsync(() -> {
             System.setProperty("jdk.gtk.version", "2");
-            mainApp.addOnClose(()->{
-                host.StopAsync();
-            });
+            mainApp.addOnClose(host::StopAsync);
             mainApp.Run();
         });
     }
