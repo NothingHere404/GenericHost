@@ -150,10 +150,9 @@ public class HostBuilder implements IHostBuilder {
         IServiceCollection services = new ServiceCollection();
         ServiceCollectionServiceExtensions.withServices(services)
                 .AddSingleton(IHostEnvironment.class, hostingEnvironment)
-                .AddSingleton(hostBuilderContext.getClass(), hostBuilderContext)
-                .AddSingleton(IConfiguration.class, serviceProvider -> appConfiguration)
-
-                .AddSingleton(IHost.class, serviceProvider -> new HostImpl(appServices));
+                .AddSingleton(HostBuilderContext.class, hostBuilderContext)
+                .AddSingleton(IConfiguration.class, (Function<IServiceProvider, IConfiguration>) serviceProvider -> appConfiguration)
+                .AddSingleton(IHost.class, (Function<IServiceProvider, IHost>) serviceProvider -> new HostImpl(appServices));
 
 
         for (BiConsumer<HostBuilderContext, IServiceCollection> configureServicesAction : configureServicesActions) {

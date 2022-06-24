@@ -4,17 +4,16 @@ import io.gitee.nn.dependencyinjection.extensions.ServiceCollectionServiceExtens
 import io.gitee.nn.hosting.Host;
 import io.gitee.nn.hosting.abstractions.IHost;
 import io.gitee.nn.hosting.abstractions.IHostBuilder;
-import io.gitee.nn.hosting.abstractions.IHostedService;
+import io.github.nn.gui.*;
+import io.github.nn.web.TomcatHostedService;
+import io.github.nn.web.TomcatOption;
 
 import java.util.concurrent.ExecutionException;
 
 public class Program {
-    public static IHost host;
-
     public static void main(String[] args) throws ExecutionException, InterruptedException {
-        host = CreateHostBuilder(args).Build();
-        IHostExtensions
-                .Run(host);
+        IHost host = CreateHostBuilder(args).Build();
+        host.Run();
     }
 
     private static IHostBuilder CreateHostBuilder(String[] args) {
@@ -27,12 +26,11 @@ public class Program {
                 })
                 .ConfigureServices((context, services) -> ServiceCollectionServiceExtensions.withServices(services)
                         .AddSingleton(MainView.class)
-                        .AddSingleton(MainScene.class)
-                        .AddSingleton(MainApp.class, MainApp.class)
-                        .AddSingleton(IOption.class, JavaFxHostOption.class)
-                        .AddSingleton(IOption.class, TomcatOption.class)
-                        .AddSingleton(IHostedService.class, JavaFxHostedService.class)
-                        .AddSingleton(IHostedService.class, TomcatHostedService.class)
+                        .AddSingleton(MainApp.class)
+                        .AddSingleton(JavaFxHostOption.class)
+                        .AddSingleton(TomcatOption.class)
+                        .AddSingleton(JavaFxHostedService.class)
+                        .AddSingleton(TomcatHostedService.class)
                 );
     }
 }

@@ -161,22 +161,42 @@ public class ServiceCollectionServiceExtensions {
     }
 
     public <TService> ServiceCollectionServiceExtensions AddSingleton(
-            Class<TService> serviceType
+            Class<TService> implementationType
     ) {
         if (services == null) {
             throw new ArgumentNullException(("services"));
         }
 
-        if (serviceType == null) {
-            throw new ArgumentNullException(("serviceType"));
+        if (implementationType == null) {
+            throw new ArgumentNullException(("implementationInstance"));
         }
 
-        return AddSingleton(serviceType, serviceType);
+        Class<?>[] interfaces = implementationType.getInterfaces();
+        if (interfaces.length > 0) {
+            for (Class<?> serviceType : interfaces) {
+                AddSingleton((Class<? super TService>) serviceType, implementationType);
+            }
+        }
+        return AddSingleton(implementationType, implementationType);
+    }
+
+    public <TService> ServiceCollectionServiceExtensions AddSingleton(
+            TService implementationInstance
+    ) {
+        if (services == null) {
+            throw new ArgumentNullException(("services"));
+        }
+
+        if (implementationInstance == null) {
+            throw new ArgumentNullException(("implementationInstance"));
+        }
+
+        return AddSingleton((Class<TService>) implementationInstance.getClass(), implementationInstance);
     }
 
     public <TService> ServiceCollectionServiceExtensions AddSingleton(
             Class<TService> serviceType,
-            Object implementationInstance
+            TService implementationInstance
     ) {
         if (services == null) {
             throw new ArgumentNullException(("services"));

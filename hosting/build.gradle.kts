@@ -21,6 +21,7 @@ dependencies {
 
     testImplementation("org.apache.tomcat.embed:tomcat-embed-core:9.0.64")
     testImplementation("org.springframework:spring-webmvc:5.3.21")
+    testImplementation("org.thymeleaf:thymeleaf-spring5:3.0.15.RELEASE")
 
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.7.2")

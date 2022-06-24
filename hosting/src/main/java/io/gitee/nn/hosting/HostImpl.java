@@ -58,4 +58,9 @@ class HostImpl implements IHost {
             }
         });
     }
+
+    @Override
+    public void Run() throws ExecutionException, InterruptedException {
+        StartAsync().get();
+    }
 }

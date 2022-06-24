@@ -1,4 +1,6 @@
-package io.github.nn;
+package io.github.nn.gui;
+
+import io.github.nn.IOption;
 
 public class JavaFxHostOption implements IOption<JavaFxHostOption> {
     private String hostName;

@@ -1,9 +1,8 @@
-package io.github.nn;
+package io.github.nn.web;
 
-import org.springframework.context.annotation.ComponentScan;
+import io.github.nn.web.config.WebMvcConfig;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;
 
-@ComponentScan
 public class WebAppInitializer extends AbstractAnnotationConfigDispatcherServletInitializer {
     @Override
     protected Class<?>[] getRootConfigClasses() {
@@ -12,7 +11,7 @@ public class WebAppInitializer extends AbstractAnnotationConfigDispatcherServlet
 
     @Override
     protected Class<?>[] getServletConfigClasses() {
-        return new Class[]{WebAppInitializer.class};
+        return new Class[]{WebMvcConfig.class};
     }
 
     @Override
