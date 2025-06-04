@@ -1,9 +1,11 @@
+import org.gradle.kotlin.dsl.register
+
 plugins{
     `java-library`
     `maven-publish`
 }
 
-tasks.create("sourcesJar", Jar::class) {
+tasks.register<Jar>("sourcesJar") {
     from(sourceSets.main.get().allJava)
     archiveClassifier.set("sources")
 }

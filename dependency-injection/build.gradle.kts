@@ -3,7 +3,7 @@ plugins{
     `maven-publish`
 }
 
-tasks.create("sourcesJar", Jar::class) {
+tasks.register<Jar>("sourcesJar") {
     from(sourceSets.main.get().allJava)
     archiveClassifier.set("sources")
 }
@@ -15,7 +15,7 @@ publishing.publications.create("mavenJava", MavenPublication::class) {
 
 dependencies {
     api(project(":dependency-injection-abstractions"))
-    api("org.jetbrains:annotations:22.0.0")
+    api("org.jetbrains:annotations:26.0.2")
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.7.2")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.7.2")
 }

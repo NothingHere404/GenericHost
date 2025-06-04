@@ -1,3 +1,11 @@
+dependencyResolutionManagement {
+    repositories {
+        maven("https://maven.aliyun.com/repository/public")
+        maven("https://jitpack.io")
+        mavenCentral()
+    }
+}
+
 rootProject.name = "GenericHost"
 
 include("configuration")

@@ -3,7 +3,7 @@ plugins{
     `maven-publish`
 }
 
-tasks.create("sourcesJar", Jar::class) {
+tasks.register<Jar>("sourcesJar") {
     from(sourceSets.main.get().allJava)
     archiveClassifier.set("sources")
 }
